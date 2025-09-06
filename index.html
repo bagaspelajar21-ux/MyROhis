@@ -1,0 +1,395 @@
+<html class="scroll-smooth" lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Dashboard Kasir
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <style>
+   /* Custom scrollbar for cart table */
+    .cart-table::-webkit-scrollbar {
+      height: 8px;
+    }
+    .cart-table::-webkit-scrollbar-thumb {
+      background-color: rgba(59, 130, 246, 0.5);
+      border-radius: 4px;
+    }
+  </style>
+ </head>
+ <body class="bg-gray-50 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-blue-600 text-white flex justify-between items-center px-4 py-3 shadow-md sticky top-0 z-20">
+   <h1 class="text-xl font-semibold flex items-center gap-2 select-none">
+    📊 Dashboard Kasir
+   </h1>
+   <button class="bg-red-600 hover:bg-red-700 transition-colors px-4 py-2 rounded text-sm font-semibold" id="logoutBtn" type="button" onclick="logout()">
+    Logout
+   </button>
+  </header>
+  <!-- Main Content -->
+  <main class="flex-grow container mx-auto px-4 py-6 flex flex-col gap-8">
+   <!-- Menu Grid -->
+   <section class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+    <!-- Menu Makanan -->
+    <div class="bg-white rounded-lg shadow p-4 flex flex-col">
+     <h2 class="text-lg font-semibold mb-4 flex items-center gap-2 select-none">
+      🍜 Menu Makanan
+     </h2>
+     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-grow overflow-auto max-h-[360px]">
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="makanan" data-name="Nasi Goreng" data-price="15000" role="button" tabindex="0">
+       <img alt="Piring nasi goreng dengan telur dan sayuran berwarna cerah" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/a75ab261-a540-4ccc-7b8f-e8fc9e714db5.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Nasi Goreng
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 15.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="makanan" data-name="Mie Ayam" data-price="12000" role="button" tabindex="0">
+       <img alt="Mangkok mie ayam dengan potongan ayam dan sayuran segar" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/a3186f83-3373-46cb-6f0c-bf2c5dea5b75.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Mie Ayam
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 12.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="makanan" data-name="Sate Ayam" data-price="20000" role="button" tabindex="0">
+       <img alt="Tusuk sate ayam dengan bumbu kacang dan irisan bawang merah" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/56b23843-5103-4993-d7f3-447395df2d54.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Sate Ayam
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 20.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="makanan" data-name="Gado-Gado" data-price="13000" role="button" tabindex="0">
+       <img alt="Piring gado-gado dengan sayuran rebus dan saus kacang kental" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/19ff30ca-a3ed-43d2-97c1-89126a7a4c71.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Gado-Gado
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 13.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="makanan" data-name="Bakso" data-price="15000" role="button" tabindex="0">
+       <img alt="Mangkok bakso dengan kuah kaldu dan mie kuning" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/68897b0f-93a6-4a22-9d18-612a092bc8a3.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Bakso
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 15.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="makanan" data-name="Nasi Uduk" data-price="14000" role="button" tabindex="0">
+       <img alt="Piring nasi uduk dengan telur, tempe, dan sambal" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/60cecf07-b923-4fee-15cf-f046bd737b5e.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Nasi Uduk
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 14.000
+       </span>
+      </div>
+     </div>
+    </div>
+    <!-- Menu Minuman -->
+    <div class="bg-white rounded-lg shadow p-4 flex flex-col">
+     <h2 class="text-lg font-semibold mb-4 flex items-center gap-2 select-none">
+      🥤 Menu Minuman
+     </h2>
+     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-grow overflow-auto max-h-[360px]">
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="minuman" data-name="Es Teh Manis" data-price="5000" role="button" tabindex="0">
+       <img alt="Gelas es teh manis dengan es batu dan irisan lemon" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/ad057bf2-6226-4160-7476-a8f3e5ba716d.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Es Teh Manis
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 5.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="minuman" data-name="Kopi Hitam" data-price="7000" role="button" tabindex="0">
+       <img alt="Cangkir kopi hitam panas dengan uap mengepul" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/31e0ad23-4101-41e1-b783-53bb1463d918.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Kopi Hitam
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 7.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="minuman" data-name="Jus Jeruk" data-price="10000" role="button" tabindex="0">
+       <img alt="Gelas jus jeruk segar dengan potongan jeruk di tepi gelas" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/da00e4be-1984-48e3-a103-ef05331793ce.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Jus Jeruk
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 10.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="minuman" data-name="Susu Coklat" data-price="9000" role="button" tabindex="0">
+       <img alt="Gelas susu coklat dingin dengan lapisan busa di atasnya" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/885c97c1-a137-48df-a8e1-a14af7a5df52.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Susu Coklat
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 9.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="minuman" data-name="Air Mineral" data-price="3000" role="button" tabindex="0">
+       <img alt="Botol air mineral bening dengan label biru" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/f1fc22cd-597e-4654-e934-3d6b7f0512f9.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Air Mineral
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 3.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="minuman" data-name="Teh Panas" data-price="4000" role="button" tabindex="0">
+       <img alt="Cangkir teh panas dengan uap mengepul dan daun teh di samping" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/1d9825f0-136b-4c1c-c10d-a786d3d12512.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Teh Panas
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 4.000
+       </span>
+      </div>
+     </div>
+    </div>
+    <!-- Menu Lainnya -->
+    <div class="bg-white rounded-lg shadow p-4 flex flex-col">
+     <h2 class="text-lg font-semibold mb-4 flex items-center gap-2 select-none">
+      🍰 Menu Lainnya
+     </h2>
+     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-grow overflow-auto max-h-[360px]">
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="lainnya" data-name="Kue Lapis" data-price="12000" role="button" tabindex="0">
+       <img alt="Potongan kue lapis berwarna-warni dengan lapisan tipis" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/7eefd543-72c6-4c60-59c1-a82d9bd1b342.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Kue Lapis
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 12.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="lainnya" data-name="Pisang Goreng" data-price="8000" role="button" tabindex="0">
+       <img alt="Piring pisang goreng berwarna keemasan dengan taburan gula halus" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/d356e84c-ce81-41f7-fb9d-bd4f5bb78139.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Pisang Goreng
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 8.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="lainnya" data-name="Roti Bakar" data-price="10000" role="button" tabindex="0">
+       <img alt="Potongan roti bakar dengan olesan mentega dan selai coklat" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/a89ec8d9-2a6f-49e1-3738-a0d70c02e0af.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Roti Bakar
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 10.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="lainnya" data-name="Kue Cubit" data-price="7000" role="button" tabindex="0">
+       <img alt="Beberapa kue cubit kecil dengan topping meses coklat" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/ff492e86-4e94-45a3-bf4f-8b7cbffd476a.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Kue Cubit
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 7.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="lainnya" data-name="Es Krim" data-price="15000" role="button" tabindex="0">
+       <img alt="Mangkok es krim dengan beberapa scoop dan topping buah" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/9c7ea223-0cfe-44d8-32ba-907a549f6a8c.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Es Krim
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 15.000
+       </span>
+      </div>
+      <div aria-pressed="false" class="menu-item cursor-pointer rounded border border-gray-200 p-3 flex flex-col items-center hover:shadow-lg hover:bg-blue-50 transition select-none focus:outline-none focus:ring-2 focus:ring-blue-400" data-category="lainnya" data-name="Donat" data-price="11000" role="button" tabindex="0">
+       <img alt="Donat bulat dengan taburan gula halus dan coklat" class="w-28 h-20 object-cover rounded mb-2" height="90" src="https://storage.googleapis.com/a1aa/image/43b19f86-880b-4107-da5c-efb80e8928b0.jpg" width="120"/>
+       <span class="font-semibold text-center">
+        Donat
+       </span>
+       <span class="text-sm text-gray-600">
+        Rp 11.000
+       </span>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- Keranjang Belanja -->
+   <section class="bg-white rounded-lg shadow p-4">
+    <h2 class="text-lg font-semibold mb-4 select-none">
+     🛒 Keranjang Belanja
+    </h2>
+    <div class="overflow-x-auto">
+     <table class="w-full text-left border-collapse border border-gray-300 cart-table">
+      <thead class="bg-gray-100">
+       <tr>
+        <th class="border border-gray-300 px-3 py-2">
+         Item
+        </th>
+        <th class="border border-gray-300 px-3 py-2">
+         Harga
+        </th>
+        <th class="border border-gray-300 px-3 py-2">
+         Jumlah
+        </th>
+        <th class="border border-gray-300 px-3 py-2">
+         Total
+        </th>
+        <th class="border border-gray-300 px-3 py-2">
+         Aksi
+        </th>
+       </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200" id="cartBody">
+       <tr>
+        <td class="text-center py-4 text-gray-500 select-none" colspan="5">
+         Keranjang kosong
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+    <div class="mt-4 flex justify-end items-center gap-6">
+     <div class="text-lg font-semibold select-none">
+      Total Belanja:
+      <span id="totalPrice">
+       Rp 0
+      </span>
+     </div>
+     <button class="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled="" id="payBtn" type="button">
+      Bayar
+     </button>
+    </div>
+   </section>
+  </main>
+  <script>
+   (() => {
+      const cart = new Map();
+
+      const cartBody = document.getElementById("cartBody");
+      const totalPriceEl = document.getElementById("totalPrice");
+      const payBtn = document.getElementById("payBtn");
+
+      // Format number to Indonesian Rupiah currency string
+      function formatRupiah(number) {
+        return "Rp " + number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      // Update cart table and total price
+      function updateCartUI() {
+        cartBody.innerHTML = "";
+        if (cart.size === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.setAttribute("colspan", "5");
+          td.className = "text-center py-4 text-gray-500 select-none";
+          td.textContent = "Keranjang kosong";
+          tr.appendChild(td);
+          cartBody.appendChild(tr);
+          totalPriceEl.textContent = formatRupiah(0);
+          payBtn.disabled = true;
+          return;
+        }
+
+        let totalBelanja = 0;
+        cart.forEach(({ price, quantity }, key) => {
+          const tr = document.createElement("tr");
+
+          // Item name
+          const tdName = document.createElement("td");
+          tdName.className = "border border-gray-300 px-3 py-2 align-middle";
+          tdName.textContent = key;
+          tr.appendChild(tdName);
+
+          // Harga
+          const tdPrice = document.createElement("td");
+          tdPrice.className = "border border-gray-300 px-3 py-2 align-middle";
+          tdPrice.textContent = formatRupiah(price);
+          tr.appendChild(tdPrice);
+
+          // Jumlah
+          const tdQty = document.createElement("td");
+          tdQty.className = "border border-gray-300 px-3 py-2 align-middle text-center";
+          tdQty.textContent = quantity;
+          tr.appendChild(tdQty);
+
+          // Total
+          const totalItem = price * quantity;
+          totalBelanja += totalItem;
+          const tdTotal = document.createElement("td");
+          tdTotal.className = "border border-gray-300 px-3 py-2 align-middle";
+          tdTotal.textContent = formatRupiah(totalItem);
+          tr.appendChild(tdTotal);
+
+          // Aksi (hapus)
+          const tdAction = document.createElement("td");
+          tdAction.className = "border border-gray-300 px-3 py-2 align-middle text-center";
+          const btnRemove = document.createElement("button");
+          btnRemove.type = "button";
+          btnRemove.className = "text-red-600 hover:text-red-800 transition";
+          btnRemove.setAttribute("aria-label", `Hapus ${key} dari keranjang`);
+          btnRemove.innerHTML = '<i class="fas fa-trash-alt"></i>';
+          btnRemove.addEventListener("click", () => {
+            cart.delete(key);
+            updateCartUI();
+          });
+          tdAction.appendChild(btnRemove);
+          tr.appendChild(tdAction);
+
+          cartBody.appendChild(tr);
+        });
+
+        totalPriceEl.textContent = formatRupiah(totalBelanja);
+        payBtn.disabled = false;
+      }
+
+      // Add item to cart or increase quantity
+      function addToCart(name, price) {
+        if (cart.has(name)) {
+          const item = cart.get(name);
+          item.quantity++;
+          cart.set(name, item);
+        } else {
+          cart.set(name, { price, quantity: 1 });
+        }
+        updateCartUI();
+      }
+
+      // Event listeners for menu items
+      const menuItems = document.querySelectorAll(".menu-item");
+      menuItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          const name = item.getAttribute("data-name");
+          const price = parseInt(item.getAttribute("data-price"), 10);
+          addToCart(name, price);
+        });
+        item.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            item.click();
+          }
+        });
+      });
+
+      // Pay button event
+      payBtn.addEventListener("click", () => {
+        if (cart.size === 0) return;
+        alert("Pembayaran berhasil!");
+        cart.clear();
+        updateCartUI();
+      });
+
+
+      // Initial UI update
+      updateCartUI();
+    })();
+  
+  </script>
+ </body>
+</html>

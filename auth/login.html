@@ -1,0 +1,152 @@
+<html class="scroll-smooth" lang="id">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Login Kasir - Nuansa Kuliner
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet"/>
+  <style>
+   body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f9f7f1 0%, #f0e6d2 100%);
+      min-height: 100vh;
+    }
+    .login-bg-img {
+      filter: brightness(0.85) saturate(1.2);
+      border-radius: 1rem;
+      object-fit: cover;
+      object-position: center;
+    }
+    .input-focus {
+      box-shadow: 0 0 8px 2px #d97706;
+      border-color: #d97706;
+    }
+    .btn-primary {
+      background: #d97706;
+      transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+      background: #b45309;
+    }
+  </style>
+ </head>
+ <body class="flex items-center justify-center px-4 py-12">
+  <main class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 overflow-hidden">
+   <!-- Left Image -->
+   <div class="hidden md:block">
+    <img alt="Piring tradisional berisi makanan khas Indonesia yang menggugah selera dengan latar belakang meja kayu dan peralatan makan tradisional" class="w-full h-full login-bg-img" height="800" loading="lazy" src="https://storage.googleapis.com/a1aa/image/4c4853c0-6949-4995-257d-f0e92cbd2f81.jpg" width="600"/>
+   </div>
+   <!-- Right Form -->
+   <section class="p-10 flex flex-col justify-center">
+    <h1 class="text-4xl font-semibold mb-8 text-amber-700 flex items-center gap-3 select-none">
+     <i class="fas fa-utensils">
+     </i>
+     Selamat Datang di Kasir
+    </h1>
+    <form class="flex flex-col gap-6" id="loginForm" novalidate="">
+     <div>
+      <label class="block mb-2 font-semibold text-amber-900 select-none" for="username">
+       Username
+      </label>
+      <input autocomplete="username" class="w-full border border-amber-300 rounded-lg px-4 py-3 text-lg placeholder-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" id="username" name="username" placeholder="Masukkan username" required="" type="text"/>
+      <p class="text-red-600 text-sm mt-1 hidden" id="usernameError">
+       Username wajib diisi
+      </p>
+     </div>
+     <div>
+      <label class="block mb-2 font-semibold text-amber-900 select-none" for="password">
+       Password
+      </label>
+      <input autocomplete="current-password" class="w-full border border-amber-300 rounded-lg px-4 py-3 text-lg placeholder-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition" id="password" name="password" placeholder="Masukkan password" required="" type="password"/>
+      <p class="text-red-600 text-sm mt-1 hidden" id="passwordError">
+       Password wajib diisi
+      </p>
+     </div>
+     <button class="btn-primary text-white font-semibold py-3 rounded-lg flex items-center justify-center gap-3 text-lg shadow-md hover:shadow-lg" type="submit">
+      <i class="fas fa-sign-in-alt">
+      </i>
+      Masuk
+     </button>
+    </form>
+    <p class="mt-6 text-amber-700 text-center select-none text-sm">
+     Gunakan username
+     <span class="font-semibold">
+      kasir
+     </span>
+     dan password
+     <span class="font-semibold">
+      123456
+     </span>
+    </p>
+   </section>
+  </main>
+ <script>
+(() => {
+  const loginForm = document.getElementById("loginForm");
+  const usernameInput = document.getElementById("username"); // ini jadi email input
+  const passwordInput = document.getElementById("password");
+  const usernameError = document.getElementById("usernameError");
+  const passwordError = document.getElementById("passwordError");
+
+  // Cek kalau sudah login
+  function isLoggedIn() {
+    return localStorage.getItem("kasirSession") !== null;
+  }
+
+  // Redirect ke dashboard
+  function redirectToDashboard() {
+    window.location.href = "../index.html";
+  }
+
+  if (isLoggedIn()) {
+    redirectToDashboard();
+  }
+
+  // 🔥 Login
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    // Reset error
+    usernameError.classList.add("hidden");
+    passwordError.classList.add("hidden");
+
+    const email = usernameInput.value.trim();
+    const password = passwordInput.value.trim();
+
+    let valid = true;
+    if (!email) {
+      usernameError.textContent = "Email wajib diisi";
+      usernameError.classList.remove("hidden");
+      valid = false;
+    }
+    if (!password) {
+      passwordError.textContent = "Password wajib diisi";
+      passwordError.classList.remove("hidden");
+      valid = false;
+    }
+    if (!valid) return;
+
+    // Ambil data user dari localStorage
+    const savedUser = JSON.parse(localStorage.getItem("kasirUser"));
+
+    if (savedUser && email === savedUser.email && password === savedUser.password) {
+      // Simpan session
+      localStorage.setItem("kasirSession", JSON.stringify({ email, loginTime: Date.now() }));
+      redirectToDashboard();
+    } else {
+      alert("Email atau password salah!");
+    }
+  });
+
+  // 🔥 Registrasi akun default (hanya jika belum ada user)
+  if (!localStorage.getItem("kasirUser")) {
+    localStorage.setItem("kasirUser", JSON.stringify({ email: "kasir@mail.com", password: "123456" }));
+  }
+})();
+</script>
+ </body>
+</html>
